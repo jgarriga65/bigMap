@@ -301,7 +301,7 @@ get.lvls <- function(x, lvls)
         x <- as.numeric(cut(
             x,
             breaks = x.brks,
-            labels = seq_along(x.brks[-length(x.brks)]),
+            labels = x.lbls[-length(x.lbls)],
             include.lowest = TRUE,
             right = TRUE
         ))

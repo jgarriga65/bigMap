@@ -9,10 +9,6 @@
 
 	- Numeric vector: Interpret its values as the quantiles defining the discretization boundaries.
 	ex: get.lvls(x, c(0, 0.1, 0.25, 0.5, 0.75, 0.9, 1)), explicitly defines six quantile intervals.
-
-	Also, in the original implementation, quantile labels preserve their original quantile positions. For example, if repeated quantiles occur, the resulting labels might be 1, 2, 5.
-
-	The new implementation, changes this behaviour to produce consecutive labels (1, 2, 3).	Herein, the labels represent the resulting discretization classes, rather than the original quantile positions.
 	
 # bigMap 4.7.0, Apr. 2026
 
