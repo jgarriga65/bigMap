@@ -1,10 +1,10 @@
 # bigMap 4.7.1, Dec. 2026
 
-## Improved get.lvls() function for bm.qMap()
+## Improved bdm.qMap() Not yet working !!!
 
-1. Parameter "lvls" accept two possible formats:
+1. Parameter *qMap.levels* accepts two possible formats:
 
-	- Integer: Preserve the current behaviour, requesting a maximum of lvls discretization levels.
+	- Integer: Preserve the current behaviour, requesting a maximum of *qMap.levels* discretization levels.
 	ex: get.lvls(x, 5), explicitely defines 5 discretization levels
 
 	- Numeric vector: Interpret its values as the quantiles defining the discretization boundaries.
