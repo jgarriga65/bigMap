@@ -214,28 +214,102 @@ dotfrmt <- function(x, decimals = 2)
 # +++ factor data (allow discrete variables and NAs)
 # ------------------------------------------------------------------------------
 
+# get.lvls <- function(x, lvls)
+# {
+# 	x.isna <- which(is.na(x))
+# 	x.fctr <- as.factor(x)
+# 	x.lvls <- length(unique(x.fctr))
+# 	if ( x.lvls <= lvls)
+# 	{
+# 		x <- round(as.numeric(x.fctr) *lvls /x.lvls, 0)
+# 		if (length(x.isna) > 0) x[x.isna] <- lvls +1
+# 	}
+# 	else
+# 	{
+# 		x.qntl <- quantile(x[!is.na(x)], seq(0, 1, length.out = lvls+1))
+# 		x.lbls <- c(1, which(diff(x.qntl) != 0) +1)
+# 		x.brks <- c(x.qntl[x.lbls], Inf)
+# 		if (length(x.isna) > 0) {
+# 			x[-x.isna] <- cut(x[-x.isna], x.brks[-length(x.brks)], labels = x.lbls[-length(x.lbls)], include.lowest = T, right = T)
+# 			x[x.isna] <- lvls +1
+# 		} else {
+# 			x <- cut(x, x.brks, labels = x.lbls, include.lowest = T, right = T)
+# 			x <- as.numeric(as.character(x))
+# 		}
+# 	}
+# 	return(x)
+# }
+
 get.lvls <- function(x, lvls)
 {
-	x.isna <- which(is.na(x))
-	x.fctr <- as.factor(x)
-	x.lvls <- length(unique(x.fctr))
-	if ( x.lvls <= lvls)
-	{
-		x <- round(as.numeric(x.fctr) *lvls /x.lvls, 0)
-		if (length(x.isna) > 0) x[x.isna] <- lvls +1
-	}
-	else
-	{
-		x.qntl <- quantile(x[!is.na(x)], seq(0, 1, length.out = lvls+1))
-		x.lbls <- c(1, which(diff(x.qntl) != 0) +1)
-		x.brks <- c(x.qntl[x.lbls], Inf)
-		if (length(x.isna) > 0) {
-			x[-x.isna] <- cut(x[-x.isna], x.brks[-length(x.brks)], labels = x.lbls[-length(x.lbls)], include.lowest = T, right = T)
-			x[x.isna] <- lvls +1
-		} else {
-			x <- cut(x, x.brks, labels = x.lbls, include.lowest = T, right = T)
-			x <- as.numeric(as.character(x))
-		}
-	}
-	return(x)
+    # Validate arguments
+
+    if (length(lvls) == 1 && is.numeric(lvls) &&
+        is.finite(lvls) && lvls >= 1 && lvls == as.integer(lvls))
+    {
+        nlvls <- as.integer(lvls)
+        qntls <- seq(0, 1, length.out = nlvls + 1)
+    }
+    else if (is.numeric(lvls) && length(lvls) >= 2 &&
+             all(is.finite(lvls)) &&
+             all(lvls >= 0 & lvls <= 1) &&
+             all(diff(lvls) > 0) &&
+             lvls[1] == 0 && lvls[length(lvls)] == 1)
+    {
+        qntls <- lvls
+        nlvls <- length(qntls) - 1
+    }
+    else
+    {
+        stop("'lvls' must be a positive integer or a strictly increasing ",
+             "quantile vector starting at 0 and ending at 1.")
+    }
+
+    # Handle missing values
+
+    x.isna <- is.na(x)
+    x.valid <- x[!x.isna]
+
+    if (length(x.valid) == 0)
+        return(rep(nlvls + 1, length(x)))
+
+    # Discrete encoding
+
+    x.lvls <- length(unique(x.valid))
+
+    if (x.lvls <= nlvls)
+    {
+        x.fctr <- factor(x, exclude = NA)
+        x <- round(as.numeric(x.fctr) * nlvls / x.lvls, 0)
+    }
+
+    # Quantile discretization
+
+    else
+    {
+        x.qntl <- quantile(
+            x.valid,
+            probs = qntls,
+            names = FALSE
+        )
+
+        # Remove repeated quantile boundaries
+        x.lbls <- c(1, which(diff(x.qntl) != 0) + 1)
+
+        x.brks <- c(x.qntl[x.lbls], Inf)
+
+        x <- as.numeric(cut(
+            x,
+            breaks = x.brks,
+            labels = seq_along(x.brks[-length(x.brks)]),
+            include.lowest = TRUE,
+            right = TRUE
+        ))
+    }
+
+    # Encode missing values
+
+    x[x.isna] <- nlvls + 1
+
+    return(x)
 }
