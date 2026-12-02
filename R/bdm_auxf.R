@@ -230,7 +230,13 @@ dotfrmt <- function(x, decimals = 2)
 # 		x.lbls <- c(1, which(diff(x.qntl) != 0) +1)
 # 		x.brks <- c(x.qntl[x.lbls], Inf)
 # 		if (length(x.isna) > 0) {
-# 			x[-x.isna] <- cut(x[-x.isna], x.brks[-length(x.brks)], labels = x.lbls[-length(x.lbls)], include.lowest = T, right = T)
+# 			x[-x.isna] <- cut(
+#               x[-x.isna],
+#                x.brks[-length(x.brks)],
+#                labels = x.lbls[-length(x.lbls)],
+#                include.lowest = T,
+#                right = T
+#            )
 # 			x[x.isna] <- lvls +1
 # 		} else {
 # 			x <- cut(x, x.brks, labels = x.lbls, include.lowest = T, right = T)
@@ -293,18 +299,22 @@ get.lvls <- function(x, lvls)
             names = FALSE
         )
 
-        # Remove repeated quantile boundaries
-        x.lbls <- c(1, which(diff(x.qntl) != 0) + 1)
+        # Remove duplicated boundaries, preserving original quantile positions
+        idx <- which(!duplicated(x.qntl))
+        
+        # Breaks and corresponding original quantile labels
+        x.brks <- c(x.qntl[idx], Inf)
+        x.lbls <- idx
 
-        x.brks <- c(x.qntl[x.lbls], Inf)
-
+        # Discretization
         x <- as.numeric(cut(
             x,
             breaks = x.brks,
-            labels = x.lbls[-length(x.lbls)],
+            labels = x.lbls,
             include.lowest = TRUE,
             right = TRUE
         ))
+        
     }
 
     # Encode missing values
