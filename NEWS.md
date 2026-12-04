@@ -1,10 +1,19 @@
 # bigMap 4.7.1, Dec. 2026
 
-## Improvement in bdm.kNP() (K-ary Neighborhood Preservation)
+## Improved bdm.kNP() (K-ary Neighborhood Preservation)
 
 1. Since computing the kNP is expensive, the series of neighborhood sizes was internally computed as \code{unique(ceiling(2**(seq(1, log2(k.max -4), length.out = length.out))))}, where the visible parameter was only \code{k.max} and \code{length.out} was internally set to 100. Now \code{length.out} is also accessible as a parameter, allowing for a finer definition of the kNP curve and a better visualization of local maxima.
 
+## Improved bdm.qMap() Not yet working !!!
 
+1. Parameter *qMap.levels* accepts two possible formats:
+
+	- Integer: Preserve the current behaviour, requesting a maximum of *qMap.levels* discretization levels.
+	ex: get.lvls(x, 5), explicitely defines 5 discretization levels
+
+	- Numeric vector: Interpret its values as the quantiles defining the discretization boundaries.
+	ex: get.lvls(x, c(0, 0.1, 0.25, 0.5, 0.75, 0.9, 1)), explicitly defines six quantile intervals.
+	
 # bigMap 4.7.0, Apr. 2026
 
 ## Initial default configuration change
