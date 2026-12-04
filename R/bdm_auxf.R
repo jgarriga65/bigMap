@@ -172,7 +172,7 @@ layout.get <- function(m)
 # +++ nulL plot (internal)
 # ------------------------------------------------------------------------------
 
-plot.null <- function(){
+nulL.plot <- function(){
 	plot(0, 1, type='n', bty='n', xaxt='n', yaxt='n', xlab='', ylab='')
 }
 

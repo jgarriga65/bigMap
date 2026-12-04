@@ -360,7 +360,7 @@ bdm.wtt <- function(bdm, layer = 1)
 
 bdm.labels <- function(bdm, merged = F, layer = 1){
 	# At.!!! there is an internal version of this function (for simplicity)
-	# check merge.labels() in bdm_merge.R if any change is to be made here !!
+	# check k.merge() in bdm_merge.R if any change is to be made here !!
 	if (!is.null(bdm$wtt[[layer]]))
 	{
 		C <- bdm$wtt[[layer]]$C

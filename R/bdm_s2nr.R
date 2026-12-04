@@ -15,7 +15,7 @@ s2nr.merge <- function(X, bdm, k = 10, verbose = T, layer = 1)
 	P <- bdm$wtt[[layer]]$P
 	# base cell cluster assignment
 	C <- bdm$wtt[[layer]]$C
-	L <- merge.labels(Y, C, G)
+	L <- k.merge(Y, C, G)
 
 	# base clustering information
 	if (verbose) cat('+++ computing clustering hierarchy ...\n')
@@ -43,7 +43,7 @@ s2nr.merge <- function(X, bdm, k = 10, verbose = T, layer = 1)
 			if (verbose) cat('+++ blocked hierarchy level reached at', length(K), 'clusters !!!\n')
 			if (verbose) cat('+++ next level ... \n')
 			# reset data clustering assignment
-			L <- merge.labels(Y, C, G)
+			L <- k.merge(Y, C, G)
 			# reset clustering information
 			K <- s2nr.kList(C, L, X, Z, G, P)
 			# recompute list of child clusters
@@ -253,7 +253,7 @@ s2nr.optk <- function(X, bdm, verbose = T, layer = 1)
 	P <- bdm$wtt[[layer]]$P
 	# base cell cluster assignment
 	C <- bdm$wtt[[layer]]$C
-	L <- merge.labels(Y, C, G)
+	L <- k.merge(Y, C, G)
 
 	# base clustering information
 	if (verbose) cat('+++ computing clustering hierarchy ...\n')
@@ -280,7 +280,7 @@ s2nr.optk <- function(X, bdm, verbose = T, layer = 1)
 			B[[length(B) +1]] <- length(K)
 			if (verbose) cat('+++ next level ... \n')
 			# reset data clustering assignment
-			L <- merge.labels(Y, C, G)
+			L <- k.merge(Y, C, G)
 			# reset clustering information
 			K <- s2nr.kList(C, L, X, Z, G, P)
 			# recompute list of child clusters

@@ -80,7 +80,7 @@ bdm.boxp <- function(data, bdm, byVars = F, merged = T, clusters = NULL, layer =
 		nullPlts <- max(layout.get(length(K))) -length(K) -1
 	}
 
-	if (nullPlts > 1) nulL <- sapply(seq(nullPlts-1), function(p) plot.null())
+	if (nullPlts > 1) nulL <- sapply(seq(nullPlts-1), function(p) nulL.plot())
 
 	parbdm.def()
 

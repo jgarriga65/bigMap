@@ -189,7 +189,7 @@ bdm.merge.s2nr <- function(data, bdm, k = 10, plot.merge = T, ret.merge = F, inf
 # +++ Merge auxiliary functions
 # -----------------------------------------------------------------------------
 
-merge.labels <- function(Y, C, G){
+k.merge <- function(Y, C, G){
 	D2c <- grid_D2cell(Y, G) +1
 	#g.size <- G[1, 1]
 	lbls <- C[(D2c[, 2] - 1) *G[1, 1] +D2c[, 1]]

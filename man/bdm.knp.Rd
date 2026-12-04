@@ -4,7 +4,15 @@
 \alias{bdm.knp}
 \title{k-ary Neighborhood Preservation}
 \usage{
-bdm.knp(data, bdm, k.max = NULL, sampling = 0.9, threads = 4, mpi.cl = NULL)
+bdm.knp(
+  data,
+  bdm,
+  k.max = NULL,
+  length.out = 100,
+  sampling = 0.9,
+  threads = 4,
+  mpi.cl = NULL
+)
 }
 \arguments{
 \item{data}{Input data (a matrix, a big.matrix or a .csv file name).}
@@ -13,7 +21,9 @@ bdm.knp(data, bdm, k.max = NULL, sampling = 0.9, threads = 4, mpi.cl = NULL)
 
 \item{k.max}{Maximum neighborhood size to check. (By default \code{k.max=NULL} neighborhood sizes are checked up to n-1).}
 
-\item{sampling}{Fraction of data points to check for each neighborhood size. (Default value is \code{sampling=0.9}).}
+\item{length.out}{Maximum number of neighborhood sizes. The series of neighborhood sizes is computed as \code{unique(ceiling(2**(seq(1, log2(k.max -4), length.out = length.out))))}. Default value is \code{length.out=100}.}
+
+\item{sampling}{Fraction of data points to check for each neighborhood size. Default value is \code{sampling=0.9}.}
 
 \item{threads}{The number of parallel threads (according to data size and hardware resources, \code{i.e.} number of cores and available memory. Default value is \code{threads = 4}).}
 

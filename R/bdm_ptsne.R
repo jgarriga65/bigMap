@@ -467,7 +467,7 @@ ptsne.init <- function(n, layers)
 	return(Y)
 }
 
-time.format <- function(time.secs)
+formatted.time <- function(time.secs)
 {
 	time.secs <- round(time.secs, 0)
 	if (time.secs > 86400)
@@ -515,7 +515,7 @@ ptsne.info <- function(threads, zSize, nnSize, epochs, iters, e, avgCost, avgSiz
 		runTime <- as.numeric(difftime(Sys.time(), t0, units='secs'))
 		epochSecs <- runTime/epochs
 		cat('  ', formatC(epochSecs, format='f', digits=4, width=8), sep='')
-		cat('  ', time.format(runTime), sep='')
+		cat('  ', formatted.time(runTime), sep='')
 
 	}
 	cat('\n')
@@ -531,7 +531,7 @@ epoch.info <- function(e, epochs, avgCost, avgSize, t0, te, lRate)
 	cat('  ', formatC(epchSecs, format='f', digits=4, width=8), sep='')
 	runTime <- as.numeric(difftime(Sys.time(), t0, units='secs'))
 	tm2End <- runTime/e * (epochs-e)
-	cat('  ', time.format(tm2End), sep='')
+	cat('  ', formatted.time(tm2End), sep='')
 	cat('  ', format(Sys.time()+tm2End, '%H:%M'), sep='')
 	cat('  ', lRate)
 	cat('\n')

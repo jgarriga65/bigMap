@@ -1,3 +1,10 @@
+# bigMap 4.7.1, Dec. 2026
+
+## Improvement in bdm.kNP() (K-ary Neighborhood Preservation)
+
+1. Since computing the kNP is expensive, the series of neighborhood sizes was internally computed as \code{unique(ceiling(2**(seq(1, log2(k.max -4), length.out = length.out))))}, where the visible parameter was only \code{k.max} and \code{length.out} was internally set to 100. Now \code{length.out} is also accessible as a parameter, allowing for a finer definition of the kNP curve and a better visualization of local maxima.
+
+
 # bigMap 4.7.0, Apr. 2026
 
 ## Initial default configuration change

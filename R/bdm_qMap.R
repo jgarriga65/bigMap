@@ -155,7 +155,7 @@ bdm.qMap <- function(bdm, data, labels = NULL, subset = NULL, qMap.levels = 8, q
 	})
 
 	# fill layout
-	if (length(ncol(data)) < max(layout.get(length(ncol(data))))) plot.null()
+	if (length(ncol(data)) < max(layout.get(length(ncol(data))))) nulL.plot()
 	# layout title
 	if (is.null(qtitle)) qtitle <- bdm$dSet
 	title(qtitle, outer = T, cex.main = 1.0)

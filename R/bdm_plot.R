@@ -42,7 +42,7 @@ bdm.cost <- function(bdm, x.lim = NULL)
 	})
 
 	# fill layout
-	if (length(bdm.list) < max(layout.get(length(bdm.list)))) plot.null()
+	if (length(bdm.list) < max(layout.get(length(bdm.list)))) nulL.plot()
 	# reset graphic environment
 	parbdm.def()
 
@@ -122,12 +122,12 @@ bdm.ptsne.plot <- function(bdm, ptsne.cex = 0.5, ptsne.bg = '#FFFFFF', class.lbl
 			ptsne.plot(bdm, layer = layer, cex = ptsne.cex, bg = ptsne.bg, lbls = class.lbls, pltt = class.pltt)
 		}
 		else {
-			plot.null()
+			nulL.plot()
 			return(message('+++ Error: no ptSNE found \n'))
 		}
 	})
 	# fill layout
-	if (length(bdm.list) < max(layout.get(length(bdm.list)))) plot.null()
+	if (length(bdm.list) < max(layout.get(length(bdm.list)))) nulL.plot()
 	# reset graphic environment
 	parbdm.def()
 }
@@ -159,16 +159,16 @@ bdm.pakde.plot <- function(bdm, pakde.pltt = NULL, pakde.lvls = 16, layer = 1)
 	nulL <- lapply(bdm.list, function(bdm)
 	{
 		if (is.null(bdm$pakde)) {
-			plot.null()
+			nulL.plot()
 			return(message('+++ Error: no ptSNE found \n'))
 		}
 		else {
 			pakde <- bdm$pakde[[layer]]
-			plot.pakde(pakde, pakde.pltt, pakde.lvls)
+			pakde.plot(pakde, pakde.pltt, pakde.lvls)
 		}
 	})
 	# fill layout
-	if (length(bdm.list) < max(layout.get(length(bdm.list)))) plot.null()
+	if (length(bdm.list) < max(layout.get(length(bdm.list)))) nulL.plot()
 	# reset graphic environment
 	parbdm.def()
 }
@@ -206,20 +206,20 @@ bdm.wtt.plot <- function(bdm, pakde.pltt = NULL, pakde.lvls = 16, wtt.lwd = 1.0,
 	nulL <- lapply(bdm.list, function(bdm)
 	{
 		if (is.null(bdm$pakde)) {
-			plot.null()
+			nulL.plot()
 			return(message('+++ Error: no ptSNE found \n'))
 		}
 		else {
 			pakde <- bdm$pakde[[layer]]
-			plot.pakde(pakde, pakde.pltt, pakde.lvls)
+			pakde.plot(pakde, pakde.pltt, pakde.lvls)
 			if (!is.null(bdm$wtt) && layer <= length(bdm$wtt))
 			{
 				wtt <- bdm$wtt[[layer]]
 				if (!is.null(bdm$merge)) {
-					plot.wtt(pakde, bdm$merge$C, wtt$grid, 2*wtt.lwd, '#555555')
+					wtt.plot(pakde, bdm$merge$C, wtt$grid, 2*wtt.lwd, '#555555')
 					wtt.lwd <- wtt.lwd * 0.5
 				}
-				plot.wtt(pakde, wtt$C, wtt$grid, wtt.lwd, '#CCCCCC')
+				wtt.plot(pakde, wtt$C, wtt$grid, wtt.lwd, '#CCCCCC')
 				if (plot.peaks) {
 					if (!is.null(bdm$merge)) C <- bdm$merge$C
 					else C <- wtt$C
@@ -229,7 +229,7 @@ bdm.wtt.plot <- function(bdm, pakde.pltt = NULL, pakde.lvls = 16, wtt.lwd = 1.0,
 		}
 	})
 	# fill layout
-	if (length(bdm.list) < max(layout.get(length(bdm.list)))) plot.null()
+	if (length(bdm.list) < max(layout.get(length(bdm.list)))) nulL.plot()
 	# reset graphic environment
 	parbdm.def()
 }
@@ -275,7 +275,7 @@ ptsne.plot <- function(bdm, lbls = NULL, pltt = NULL, cex = 0.3, bg = '#FFFFFF',
 # +++ plot pakde (internal)
 # ------------------------------------------------------------------------------
 
-plot.pakde <- function(pakde, pltt, lvls)
+pakde.plot <- function(pakde, pltt, lvls)
 {
 	if (is.null(pltt)) pltt <- pltt.pakde(lvls)
 	image(pakde$x, pakde$y, pakde$z, col = pltt, xaxt='n', yaxt='n', xlab='', ylab='', )
@@ -285,7 +285,7 @@ plot.pakde <- function(pakde, pltt, lvls)
 # +++ plot wtt.lines (internal)
 # ------------------------------------------------------------------------------
 
-plot.wtt <- function(pakde, C, grid, lwd, col)
+wtt.plot <- function(pakde, C, grid, lwd, col)
 {
 	nulL <- sapply(seq_along(C), function(n)
 	{

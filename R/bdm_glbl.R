@@ -35,7 +35,7 @@ varNames <- c(varNames, 'z.ini', 'z.end')
 varNames <- c(varNames, 'layers', 'iters', 'theta', 'alpha', 'lRate', 'is.distance', 'is.sparse', 'info')
 
 # thread ptSNE variables
-varNames <- c(varNames, 'sumP', 'sumQ', 'epoch', 'zSize', 'nnSize')
+varNames <- c(varNames, 'sumP', 'sumQ', 'epoch', 'zSize', 'nnSize', 'progress')
 
 # mtSNE parameters
 varNames <- c(varNames, 'nX', 'mY', 'Pbm', 'Wbm', 'Rbm', 'Ubm', 'Gbm')
@@ -47,7 +47,7 @@ varNames <- c(varNames, 'thread.pakde', 'pakde.grid')
 varNames <- c(varNames, 'pakde', 'Y', 'L')
 
 # kNP + hlCorr
-varNames <- c(varNames, 'k.max', 'sampling', 'zSampleSize') 
+varNames <- c(varNames, 'k.max', 'length.out', 'sampling', 'zSampleSize') 
 
 # Main settings (do not change !!)
 

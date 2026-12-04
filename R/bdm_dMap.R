@@ -218,7 +218,7 @@ bdm.dMap.plot <- function(bdm, classes = NULL, join = FALSE, class.pltt = NULL, 
 		else 0
 	})
 	image(pakde$x, pakde$y, matrix(hardC, nrow=g), col = class.pltt, xaxt = 'n', yaxt = 'n', xlab = '', ylab = '')
-	dMap.plot.wtt(bdm, wtt.lwd, plot.peaks, labels.cex, layer)
+	dMap.wtt.plot(bdm, wtt.lwd, plot.peaks, labels.cex, layer)
 
 	# plot class density mapping
 	nulL <- sapply(class.cols, function(l) {
@@ -226,28 +226,28 @@ bdm.dMap.plot <- function(bdm, classes = NULL, join = FALSE, class.pltt = NULL, 
 			ifelse(all(cell == cell[1]), 0, cell[l])
 		})
 		image(pakde$x, pakde$y, matrix(fzzyC, nrow=g), col = pakde.pltt, xaxt = 'n', yaxt = 'n', xlab = '', ylab = '', main = class.names[l], cex.main = 1.2, col.main = class.pltt[(l+1)])
-		dMap.plot.wtt(bdm, wtt.lwd, F, 0.0, layer)
+		dMap.wtt.plot(bdm, wtt.lwd, F, 0.0, layer)
 	})
 
 	nullPlots <- max(layout.get(length(class.cols +1))) - length(class.cols) -1
 	if (nullPlots > 0){
-		nulL <- sapply(seq(nullPlots), function(p) plot.null())
+		nulL <- sapply(seq(nullPlots), function(p) nulL.plot())
 	}
 
 	parbdm.def()
 }
 
 # add WTT lines
-dMap.plot.wtt <- function(bdm, wtt.lwd, plot.peaks, labels.cex, layer)
+dMap.wtt.plot <- function(bdm, wtt.lwd, plot.peaks, labels.cex, layer)
 {
 	if (!is.null(bdm$wtt[[layer]])) {
 		pakde <- bdm$pakde[[layer]]
 		wtt <- bdm$wtt[[layer]]
 		if (!is.null(bdm$merge)){
-			plot.wtt(pakde, bdm$merge$C, wtt$grid, 2*wtt.lwd, '#222222')
+			wtt.plot(pakde, bdm$merge$C, wtt$grid, 2*wtt.lwd, '#222222')
 		}
 		if (!is.null(bdm$wtt[[layer]])){
-			plot.wtt(pakde, wtt$C, wtt$grid, 0.5*wtt.lwd, '#EEEEEE')
+			wtt.plot(pakde, wtt$C, wtt$grid, 0.5*wtt.lwd, '#EEEEEE')
 		}
 		if (plot.peaks){
 			if (!is.null(bdm$merge))
